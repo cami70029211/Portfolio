@@ -1,2 +1,24 @@
-<p><a href="https://github.com/cami70029211/carrusel">Carrousel</a> </p>
-<p><a href="https://github.com/cami70029211/repositoriocamiloprod">Repositorio</a> </p>
+<section>
+  <h2>Mis Proyectos</h2>
+@for (item of projectslist ; track item.id) {
+<article class="project-card">
+    <h3>{{item.nombre}}</h3>
+
+    <p>
+      Proyecto realizado con las tecnologias {{item.tecnologias}}.
+    </p>
+
+    <a
+      [href]="item.url"
+      target="_blank"
+      rel="noopener noreferrer">
+      Ver repositorio
+    </a>
+  </article>
+}
+@empty
+{
+There are no items.
+}
+  
+</section>
