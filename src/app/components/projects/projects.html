@@ -1,24 +1,30 @@
 <section>
   <h2>Mis Proyectos</h2>
-@for (item of projectslist ; track item.id) {
-<article class="project-card">
-    <h3>{{item.nombre}}</h3>
 
-    <p>
-      Proyecto realizado con las tecnologias {{item.tecnologias}}.
-    </p>
+  @if (cargando()) {
+    <p>Cargando proyectos...</p>
+  } @else if (projectslist().length > 0) {
 
-    <a
-      [href]="item.url"
-      target="_blank"
-      rel="noopener noreferrer">
-      Ver repositorio
-    </a>
-  </article>
-}
-@empty
-{
-There are no items.
-}
-  
+    @for (item of projectslist(); track item.id) {
+      <article class="project-card">
+
+        <h3>{{ item.nombre }}</h3>
+
+        <p>
+          Proyecto realizado con las tecnologías {{ item.tecnologias }}.
+        </p>
+
+        <a
+          [href]="item.url"
+          target="_blank"
+          rel="noopener noreferrer">
+          Ver repositorio
+        </a>
+
+      </article>
+    }
+
+  } @else {
+    <p>No hay proyectos disponibles.</p>
+  }
 </section>

@@ -13,4 +13,8 @@ constructor (private http:HttpClient){}
   obtenerproyectos():Observable<any>{
     return this.http.get(this.urlapi)
   }
+
+  agregarProyecto(proyecto: any): Observable<any> {
+    return this.http.post(this.urlapi, proyecto);
+  }
 }

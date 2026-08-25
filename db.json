@@ -3,12 +3,12 @@
         {"id":"1",
         "nombre":"Donar 713",
         "tecnologias":"html css",
-        "url":"https://github.com/cami70029211/carrusel"},
+        "url": "https://github.com/cami70029211/carrusel"},
         {
         "id":"2",
         "nombre":"Portfolio",
         "tecnologias":"html css",
-        "url":"https://github.com/cami70029211/Portfolio"
+        "url": "https://github.com/cami70029211/Portfolio"
         }
     ]
 }

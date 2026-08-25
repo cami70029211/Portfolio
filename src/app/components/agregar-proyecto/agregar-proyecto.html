@@ -1,0 +1,61 @@
+<section>
+  <h2>Agregar Proyecto</h2>
+
+  @if (exito) {
+    <p class="mensaje-exito">✅ Proyecto agregado correctamente. Redirigiendo...</p>
+  }
+
+  <form [formGroup]="proyectoForm" (ngSubmit)="guardarProyecto()">
+
+    <div class="campo">
+      <label for="nombre">Nombre del proyecto</label>
+      <input id="nombre" type="text" formControlName="nombre" />
+
+      @if (enviado && proyectoForm.get('nombre')?.invalid) {
+        <p class="error">
+          @if (proyectoForm.get('nombre')?.errors?.['required']) {
+            El nombre es obligatorio.
+          }
+          @if (proyectoForm.get('nombre')?.errors?.['minlength']) {
+            El nombre debe tener al menos 3 caracteres.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="tecnologias">Tecnologías utilizadas</label>
+      <input id="tecnologias" type="text" formControlName="tecnologias" />
+
+      @if (enviado && proyectoForm.get('tecnologias')?.invalid) {
+        <p class="error">
+          @if (proyectoForm.get('tecnologias')?.errors?.['required']) {
+            Las tecnologías son obligatorias.
+          }
+          @if (proyectoForm.get('tecnologias')?.errors?.['minlength']) {
+            Debe tener al menos 3 caracteres.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="url">URL del repositorio</label>
+      <input id="url" type="text" formControlName="url" placeholder="https://github.com/..." />
+
+      @if (enviado && proyectoForm.get('url')?.invalid) {
+        <p class="error">
+          @if (proyectoForm.get('url')?.errors?.['required']) {
+            La URL es obligatoria.
+          }
+          @if (proyectoForm.get('url')?.errors?.['pattern']) {
+            Ingresá una URL válida (debe empezar con http:// o https://).
+          }
+        </p>
+      }
+    </div>
+
+    <button type="submit">Guardar Proyecto</button>
+
+  </form>
+</section>

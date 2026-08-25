@@ -1,0 +1,14 @@
+.campo {
+  margin-bottom: 15px;
+}
+
+.error {
+  color: #ff6b6b;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+.mensaje-exito {
+  color: #4ade80;
+  font-weight: bold;
+}
